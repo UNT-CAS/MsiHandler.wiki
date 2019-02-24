@@ -249,6 +249,28 @@ ProductName     : SurfaceBook Update 18_021_00 (64 bit)
 ProductVersion  : 18.021.18206.0
 ```
 
+## MSI Does Not Exist
+
+```powershell
+Get-MsiFileInfo -Path 'C:\Temp\DoesNotExist.msi'
+```
+
+**Output:**
+
+```text
+.IO.FileInfo
+------------
+C:\Temp\DoesNotExist.msi
+```
+
+This can be drilled into a bit further:
+
+```powershell
+PS C:\Temp> $foo = Get-MsiFileInfo -Path 'C:\Temp\DoesNotExist.msi'
+PS C:\Temp> $foo.'.IO.FileInfo'.Exists
+False
+```
+
 # Notes
 
 - Code adapted from @NickolajA's [`Get-MSIFileInformation.ps1`](https://www.scconfigmgr.com/2014/08/22/how-to-get-msi-file-information-with-powershell/).
