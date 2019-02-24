@@ -128,7 +128,7 @@ Get-MsiFileInfo -Path 'C:\Temp\SurfaceBook_Win10_15063_1802100_0.msi' -Propertie
 **Output:**
 
 ```text
-.IO.FileInfo    : C:\Users\verti\Downloads\SurfaceBook_Win10_15063_1802100_0.msi
+.IO.FileInfo    : C:\Temp\SurfaceBook_Win10_15063_1802100_0.msi
 UpgradeCode     : {C9ECCDE4-9532-4242-8D2E-2CC92C267765}
 Manufacturer    : Microsoft
 ProductCode     : {1CD69D1F-0C2D-46A0-89A9-F29582DC718F}
