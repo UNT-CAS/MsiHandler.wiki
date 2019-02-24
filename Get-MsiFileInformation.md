@@ -1,5 +1,13 @@
 Get properties out of MSI file.
 
+<div style="clear: right; float: right;">
+
+| Table of Contents |
+| --- |
+| <ul><li><a href="#description">Description</a></li><li><a href="#parameters">Parameters</a><ul><li><a href="#path">Path</a></li><li><a href="#properties">Properties</a></li><li><a href="#getpublicproperties">GetPublicProperties</a></li><li><a href="#donotincludefileinfo">DoNotIncludeFileInfo</a></li></ul></li><li><a href="#examples">Examples</a></li><li><a href="#default-properties">Default Properties</a></li><li><a href="#default-properties-path-from-pipeline">Default Properties; Path From Pipeline</a><ul><li><a href="#one-property">One Property</a></li><li><a href="#two-or-more-properties">Two Or More Properties</a></li><li><a href="#property-that-does-not-exist">Property That Does Not Exist</a></li><li><a href="#all-properties">All Properties</a></li><li><a href="#get-public-properties">Get Public Properties</a></li><li><a href="#do-not-include-file-info">Do Not Include File Info</a></li><li><a href="#msi-does-not-exist">MSI Does Not Exist</a></li></ul></li><li><a href="#notes">Notes</a></li></ul> |
+
+</div>
+
 # Description
 
 This function will read the properties out of an MSI file without locking the specified file.
