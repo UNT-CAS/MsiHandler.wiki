@@ -4,7 +4,7 @@ Get properties out of MSI file.
 
 | Table of Contents |
 | --- |
-| <ul><li><a href="#description">Description</a></li><li><a href="#parameters">Parameters</a><ul><li><a href="#path">Path</a></li><li><a href="#properties">Properties</a></li><li><a href="#getpublicproperties">GetPublicProperties</a></li><li><a href="#donotincludefileinfo">DoNotIncludeFileInfo</a></li></ul></li><li><a href="#examples">Examples</a></li><li><a href="#default-properties">Default Properties</a></li><li><a href="#default-properties-path-from-pipeline">Default Properties; Path From Pipeline</a><ul><li><a href="#one-property">One Property</a></li><li><a href="#two-or-more-properties">Two Or More Properties</a></li><li><a href="#property-that-does-not-exist">Property That Does Not Exist</a></li><li><a href="#all-properties">All Properties</a></li><li><a href="#get-public-properties">Get Public Properties</a></li><li><a href="#do-not-include-file-info">Do Not Include File Info</a></li><li><a href="#msi-does-not-exist">MSI Does Not Exist</a></li></ul></li><li><a href="#notes">Notes</a></li></ul> |
+| <ul><li><a href="#description">Description</a></li><li><a href="#parameters">Parameters</a><ul><li><a href="#path">Path</a></li><li><a href="#properties">Properties</a></li><li><a href="#getpublicproperties">GetPublicProperties</a></li><li><a href="#donotincludefileinfo">DoNotIncludeFileInfo</a></li></ul></li><li><a href="#examples">Examples</a><ul><li><a href="#default-properties">Default Properties</a></li><li><a href="#default-properties-path-from-pipeline">Default Properties; Path From Pipeline</a></li><li><a href="#one-property">One Property</a></li><li><a href="#two-or-more-properties">Two Or More Properties</a></li><li><a href="#property-that-does-not-exist">Property That Does Not Exist</a></li><li><a href="#all-properties">All Properties</a></li><li><a href="#get-public-properties">Get Public Properties</a></li><li><a href="#do-not-include-file-info">Do Not Include File Info</a></li><li><a href="#msi-does-not-exist">MSI Does Not Exist</a></li></ul></li><li><a href="#notes">Notes</a></li></ul> |
 
 </div>
 
@@ -77,7 +77,7 @@ Mode                LastWriteTime         Length Name
 -a----       10/28/2018  10:28 AM      502902784 SurfaceBook_Win10_1701000_0.msi
 ```
 
-# Default Properties
+## Default Properties
 
 ```powershell
 Get-MsiFileInfo -Path 'C:\Temp\SurfaceBook_Win10_15063_1802100_0.msi'
@@ -94,7 +94,7 @@ ProductName     : SurfaceBook Update 18_021_00 (64 bit)
 ProductVersion  : 18.021.18206.0
 ```
 
-# Default Properties; Path From Pipeline
+## Default Properties; Path From Pipeline
 
 ```powershell
 Get-ChildItem -LiteralPath 'C:\Temp' -Filter '*.msi' -Recurse | Get-MsiFileInfo
