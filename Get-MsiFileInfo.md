@@ -13,9 +13,11 @@ The following properties are always returned even if you specify a list of prope
 - FullVersion
 
 If you don't see this in the output, it's likely not included in the Properties table.
-These cannot be removed from what's returned; it's meant to work a lot like [ActiveDirectory](https://docs.microsoft.com/en-us/powershell/module/addsadministration/)'s [`Get-ADUser`](https://docs.microsoft.com/en-us/powershell/module/addsadministration/Get-ADUser) or [`Get-ADComputer`](https://docs.microsoft.com/en-us/powershell/module/addsadministration/Get-ADComputer) cmdlets.*
+These cannot be removed from what's returned; it's meant to work a lot like [ActiveDirectory](https://docs.microsoft.com/en-us/powershell/module/addsadministration/)'s [`Get-ADUser`](https://docs.microsoft.com/en-us/powershell/module/addsadministration/Get-ADUser) or [`Get-ADComputer`](https://docs.microsoft.com/en-us/powershell/module/addsadministration/Get-ADComputer) cmdlets.
 
-**Note:** *Additionally, the MSI file's `[IO.FileInfo]` is returned as the `.IO.FileInfo` property.*
+Additionally, the MSI file's `[IO.FileInfo]` is returned as the `.IO.FileInfo` property.
+This was deemed a safe naming convention for this meta data because of the leading period.
+Although periods (`.`) are allowed in an MSI's property name, [property names cannot begin with a period](https://docs.microsoft.com/en-us/windows/desktop/msi/restrictions-on-property-names).
 
 Demo output ([from default example](#default-properties)):
 
@@ -48,7 +50,9 @@ The default properties are always returned even if you specify a list of propert
 If you don't see a default property or one your requested in the list of returned properties, it's likely not included in the MSI's Properties table.
 The default properties cannot be removed from what's returned; it's meant to work a lot like ActiveDirectory's `Get-ADUser` or `Get-ADComputer` cmdlets.
 
-Additionally, the MSI file's `[IO.FileInfo]` is returned as the `.IO.FileInfo` property. Although periods (`.`) are allowed in 
+Additionally, the MSI file's `[IO.FileInfo]` is returned as the `.IO.FileInfo` property.
+This was deemed a safe naming convention for this meta data because of the leading period.
+Although periods (`.`) are allowed in an MSI's property name, [property names cannot begin with a period](https://docs.microsoft.com/en-us/windows/desktop/msi/restrictions-on-property-names).
 
 See the [One Property](#one-property), [Two Or More Properties](#two-or-more-properties), [Property That Does Not Exist](#property-that-does-not-exist), or [All Properties](#all-properties) examples.
 
