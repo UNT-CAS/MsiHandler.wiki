@@ -12,18 +12,32 @@ The following properties are always returned even if you specify a list of prope
 - ProductLanguage
 - FullVersion
 
-**Note:** *If you don't see this in the output, it's likely not included in the Properties table.*
-*These cannot be removed from what's returned; it's meant to work a lot like ActiveDirectory's `Get-ADUser` or `Get-ADComputer` cmdlets.*
+If you don't see this in the output, it's likely not included in the Properties table.
+These cannot be removed from what's returned; it's meant to work a lot like [ActiveDirectory](https://docs.microsoft.com/en-us/powershell/module/addsadministration/)'s [`Get-ADUser`](https://docs.microsoft.com/en-us/powershell/module/addsadministration/Get-ADUser) or [`Get-ADComputer`](https://docs.microsoft.com/en-us/powershell/module/addsadministration/Get-ADComputer) cmdlets.*
 
 **Note:** *Additionally, the MSI file's `[IO.FileInfo]` is returned as the `.IO.FileInfo` property.*
+
+Demo output ([from default example](#default-properties)):
+
+```text
+.IO.FileInfo    : C:\Temp\SurfaceBook_Win10_15063_1802100_0.msi
+Manufacturer    : Microsoft
+ProductCode     : {1CD69D1F-0C2D-46A0-89A9-F29582DC718F}
+ProductLanguage : 1033
+ProductName     : SurfaceBook Update 18_021_00 (64 bit)
+ProductVersion  : 18.021.18206.0
+```
 
 # Parameters
 
 ## Path
 
 - `[IO.FileInfo]`
+- Can be value from pipeline.
 
 The path to the MSI file that will be queried.
+
+[See any of the examples.](#examples)
 
 ## Properties
 
@@ -34,7 +48,9 @@ The default properties are always returned even if you specify a list of propert
 If you don't see a default property or one your requested in the list of returned properties, it's likely not included in the MSI's Properties table.
 The default properties cannot be removed from what's returned; it's meant to work a lot like ActiveDirectory's `Get-ADUser` or `Get-ADComputer` cmdlets.
 
-Additionally, the MSI file's `[IO.FileInfo]` is returned as the `.IO.FileInfo` property.
+Additionally, the MSI file's `[IO.FileInfo]` is returned as the `.IO.FileInfo` property. Although periods (`.`) are allowed in 
+
+See the [One Property](#one-property), [Two Or More Properties](#two-or-more-properties), [Property That Does Not Exist](#property-that-does-not-exist), or [All Properties](#all-properties) examples.
 
 ## GetPublicProperties
 
@@ -43,6 +59,8 @@ Additionally, the MSI file's `[IO.FileInfo]` is returned as the `.IO.FileInfo` p
 **Setting this will negate the *Properties* parameter.**
 
 The values of public properties can be changed by a user or system administrator by setting the property on the command line, by applying a transform, or by interacting with an authored user interface.
+
+See the [Get Public Properties](#get-public-properties) example.
 
 *Ref: https://docs.microsoft.com/en-us/windows/desktop/msi/public-properties*
 
@@ -53,12 +71,16 @@ The values of public properties can be changed by a user or system administrator
 By default, this function will return the `[System.IO.FileInfo]` for the MSI file being queried as the `.IO.FileInfo` property.
 This is a safe naming convention because [MSI property names cannot begin with a period](https://docs.microsoft.com/en-us/windows/desktop/msi/restrictions-on-property-names).
 
+See the [Do Not Include File Info](#do-not-include-file-info) example.
+
 ## IncludeNonMsiFileInfo
 
 - `[switch]`
 
 By default, this function will *not* return the `[System.IO.FileInfo]` for the non-MSI files that are encountered.
 If you have the `DoNotIncludeFileInfo` parameter set, this parameter will be negated.
+
+See the [Non-MSI Files Can Be Returned With Warning](#non-msi-files-can-be-returned-with-warning) example.
 
 # Examples
 
