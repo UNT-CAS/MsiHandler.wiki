@@ -34,6 +34,7 @@ ProductVersion  : 18.021.18206.0
 
 ## Path
 
+- **Required**
 - `[IO.FileInfo]`
 - Can be value from pipeline.
 
