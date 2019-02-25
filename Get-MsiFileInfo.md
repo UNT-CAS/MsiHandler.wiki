@@ -40,7 +40,7 @@ The path to the MSI file that will be queried.
 
 The default properties are always returned even if you specify a list of properties.
 If you don't see a default property or one your requested in the list of returned properties, it's likely not included in the MSI's Properties table.
-The default properties cannot be removed from what's returned; it's meant to work a lot like ActiveDirectory's `Get-ADUser` or `Get-ADComputer` cmdlets.*
+The default properties cannot be removed from what's returned; it's meant to work a lot like ActiveDirectory's `Get-ADUser` or `Get-ADComputer` cmdlets.
 
 Additionally, the MSI file's `[IO.FileInfo]` is returned as the `.IO.FileInfo` property.
 
