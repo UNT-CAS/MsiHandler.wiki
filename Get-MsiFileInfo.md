@@ -1,3 +1,6 @@
+---
+title: Get-MsiFileInfo
+---
 Get properties out of MSI file.
 
 # Description
