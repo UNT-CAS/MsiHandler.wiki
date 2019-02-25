@@ -75,6 +75,7 @@ Mode                LastWriteTime         Length Name
 -a----       10/28/2018  10:31 AM      921993216 SurfaceBook_Win10_15063_1802100_0.msi
 -a----       10/28/2018  10:31 AM      995303424 SurfaceBook_Win10_16299_1802300_1.msi
 -a----       10/28/2018  10:28 AM      502902784 SurfaceBook_Win10_1701000_0.msi
+-a----        2/25/2019  10:18 AM              0 tmp9D9A.tmp
 ```
 
 ## Default Properties
@@ -277,6 +278,40 @@ This can be drilled into a bit further:
 PS C:\Temp> $foo = Get-MsiFileInfo -Path 'C:\Temp\DoesNotExist.msi'
 PS C:\Temp> $foo.'.IO.FileInfo'.Exists
 False
+```
+
+## Non-MSI Files Are Skipped With Warning
+
+```powershell
+Get-ChildItem -LiteralPath 'C:\Temp' -Recurse | Get-MsiFileInfo
+```
+
+**Output:**
+
+```text
+.IO.FileInfo    : C:\Temp\SurfaceBook_Win10_15063_1802100_0.msi
+Manufacturer    : Microsoft
+ProductCode     : {1CD69D1F-0C2D-46A0-89A9-F29582DC718F}
+ProductLanguage : 1033
+ProductName     : SurfaceBook Update 18_021_00 (64 bit)
+ProductVersion  : 18.021.18206.0
+
+.IO.FileInfo    : C:\Temp\SurfaceBook_Win10_16299_1802300_1.msi
+Manufacturer    : Microsoft
+ProductCode     : {F09FF86C-CA9E-49BE-91D0-50FD0A3A1201}
+ProductLanguage : 1033
+ProductName     : SurfaceBook Update 18_023_00 (64 bit)
+ProductVersion  : 18.023.18203.0
+
+.IO.FileInfo    : C:\Temp\SurfaceBook_Win10_1701000_0.msi
+Manufacturer    : Microsoft Corporation
+ProductCode     : {7B75853B-4AE5-4593-8C97-942A206D2F5D}
+ProductLanguage : 1033
+ProductName     : Surface Platform Installer
+ProductVersion  : 17.010.00.0
+
+WARNING: Unable to open MSI database; it's either not an MSI file or the file is corrupted: C:\Temp\tmp9D9A.tmp
+.IO.FileInfo : C:\Temp\tmp9D9A.tmp
 ```
 
 # Notes
