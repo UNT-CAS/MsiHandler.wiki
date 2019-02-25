@@ -1,13 +1,5 @@
 Get properties out of MSI file.
 
-<div style="clear: right; float: right;">
-
-| Table of Contents |
-| --- |
-| <ul><li><a href="#description">Description</a></li><li><a href="#parameters">Parameters</a><ul><li><a href="#path">Path</a></li><li><a href="#properties">Properties</a></li><li><a href="#getpublicproperties">GetPublicProperties</a></li><li><a href="#donotincludefileinfo">DoNotIncludeFileInfo</a></li></ul></li><li><a href="#examples">Examples</a><ul><li><a href="#default-properties">Default Properties</a></li><li><a href="#default-properties-path-from-pipeline">Default Properties; Path From Pipeline</a></li><li><a href="#one-property">One Property</a></li><li><a href="#two-or-more-properties">Two Or More Properties</a></li><li><a href="#property-that-does-not-exist">Property That Does Not Exist</a></li><li><a href="#all-properties">All Properties</a></li><li><a href="#get-public-properties">Get Public Properties</a></li><li><a href="#do-not-include-file-info">Do Not Include File Info</a></li><li><a href="#msi-does-not-exist">MSI Does Not Exist</a></li></ul></li><li><a href="#notes">Notes</a></li></ul> |
-
-</div>
-
 # Description
 
 This function will read the properties out of an MSI file without locking the specified file.
@@ -60,6 +52,13 @@ The values of public properties can be changed by a user or system administrator
 
 By default, this function will return the `[System.IO.FileInfo]` for the MSI file being queried as the `.IO.FileInfo` property.
 This is a safe naming convention because [MSI property names cannot begin with a period](https://docs.microsoft.com/en-us/windows/desktop/msi/restrictions-on-property-names).
+
+## IncludeNonMsiFileInfo
+
+- `[switch]`
+
+By default, this function will *not* return the `[System.IO.FileInfo]` for the non-MSI files that are encountered.
+If you have the `DoNotIncludeFileInfo` parameter set, this parameter will be negated.
 
 # Examples
 
@@ -282,8 +281,46 @@ False
 
 ## Non-MSI Files Are Skipped With Warning
 
+When a non-MSI file is encountered, it is normally skipped with a warning and nothing is returned.
+
 ```powershell
 Get-ChildItem -LiteralPath 'C:\Temp' -Recurse | Get-MsiFileInfo
+```
+
+**Output:**
+
+```text
+.IO.FileInfo    : C:\Temp\SurfaceBook_Win10_15063_1802100_0.msi
+Manufacturer    : Microsoft
+ProductCode     : {1CD69D1F-0C2D-46A0-89A9-F29582DC718F}
+ProductLanguage : 1033
+ProductName     : SurfaceBook Update 18_021_00 (64 bit)
+ProductVersion  : 18.021.18206.0
+
+.IO.FileInfo    : C:\Temp\SurfaceBook_Win10_16299_1802300_1.msi
+Manufacturer    : Microsoft
+ProductCode     : {F09FF86C-CA9E-49BE-91D0-50FD0A3A1201}
+ProductLanguage : 1033
+ProductName     : SurfaceBook Update 18_023_00 (64 bit)
+ProductVersion  : 18.023.18203.0
+
+.IO.FileInfo    : C:\Temp\SurfaceBook_Win10_1701000_0.msi
+Manufacturer    : Microsoft Corporation
+ProductCode     : {7B75853B-4AE5-4593-8C97-942A206D2F5D}
+ProductLanguage : 1033
+ProductName     : Surface Platform Installer
+ProductVersion  : 17.010.00.0
+
+WARNING: Unable to open MSI database; it's either not an MSI file or the file is corrupted: C:\Temp\tmp9D9A.tmp
+```
+
+## Non-MSI Files Can Be Returned With Warning
+
+When a non-MSI file is encountered, it is [normally skipped with a warning and nothing is returned](#non-msi-files-are-skipped-with-warning).
+However, if the `IncludeNonMsiFileInfo` parameter is supplied, the `.IO.FileInfo` will be returned with the warning message.
+
+```powershell
+Get-ChildItem -LiteralPath 'C:\Temp' -Recurse | Get-MsiFileInfo -IncludeNonMsiFileInfo
 ```
 
 **Output:**
