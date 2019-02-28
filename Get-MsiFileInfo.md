@@ -380,4 +380,4 @@ WARNING: Unable to open MSI database; it's either not an MSI file or the file is
 
 # Notes
 
-- Code adapted from @NickolajA's [`Get-MSIFileInformation.ps1`](https://www.scconfigmgr.com/2014/08/22/how-to-get-msi-file-information-with-powershell/).
+- Code adapted from [@NickolajA](http://github.com/NickolajA)'s [`Get-MSIFileInformation.ps1`](https://www.scconfigmgr.com/2014/08/22/how-to-get-msi-file-information-with-powershell/).
